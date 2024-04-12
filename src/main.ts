@@ -14,7 +14,6 @@ import { nodeProfilingIntegration } from '@sentry/profiling-node';
 import { SentryFilter } from './filters/sentry.filter';
 
 async function bootstrap() {
-
   if (process.env.NODE === 'production') {
     Sentry.init({
       dsn: process.env.SENTRY_DSN,
