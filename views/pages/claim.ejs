@@ -92,7 +92,6 @@
       }
       try{
         const result = await sendPostRequest('/claim', data);
-        console.log(result);
         messagePopup('제출 완료, 제보해 주셔서 감사합니다! :)')
       }catch(error){
         errorPopup(error.response.data.message);

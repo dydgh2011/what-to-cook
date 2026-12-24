@@ -13,7 +13,7 @@ import { CommentEntity } from './comment.entity';
 import { UserRole, VerificationMethod } from './data-types-for-entities';
 import { FriendRequestEntity } from './friends-request.entity';
 import { NotificationEntity } from './notification.entity';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
 
 @Entity({ name: 'user' })
 @Unique(['verificationMethod', 'verificationValue'])
@@ -80,10 +80,7 @@ export class UserEntity {
   })
   email: string;
 
-  @ApiProperty({
-    description: 'The hashed password of the user',
-    example: '<password-hash>',
-  })
+  @ApiHideProperty()
   @Column({
     type: 'varchar',
     nullable: true,
@@ -126,10 +123,7 @@ export class UserEntity {
   })
   emailConfirmed: boolean;
 
-  @ApiProperty({
-    description: 'The token used for email verification',
-    example: '<token>',
-  })
+  @ApiHideProperty()
   @Column({
     type: 'varchar',
     nullable: true,
@@ -137,10 +131,7 @@ export class UserEntity {
   })
   emailVerificationToken: string;
 
-  @ApiProperty({
-    description: 'The token used for password reset',
-    example: '<token>',
-  })
+  @ApiHideProperty()
   @Column({
     type: 'varchar',
     nullable: true,

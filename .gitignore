@@ -35,30 +35,31 @@ lerna-debug.log*
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# dotenv environment variable files
+# Local configuration, credentials and request samples
 .env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
-.production.env
-.development.env
+.env.*
+*.env
+!.development.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+private_key
+.sentryclirc
+.npmrc
+*.http
+.http
+*.rest
 
-# temp directory
+# Runtime uploads (only the checked-in placeholders are public)
+/user_files/*
+!/user_files/default-cover-picture.png
+!/user_files/default-thumnail.png
+!/user_files/default-user-profile.png
 .temp
 .tmp
-
-# Runtime data
 pids
 *.pid
 *.seed
 *.pid.lock
-
-# Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
-
-# Sentry Config File
-.sentryclirc
-
-# Sentry Config File
-.sentryclirc

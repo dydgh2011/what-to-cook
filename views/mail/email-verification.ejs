@@ -396,8 +396,9 @@
                   color: #7a7c7d;
                 "
               >
-                if there is an error, please contact here
-                "cook@example.com"
+                <% if (locals.supportEmail) { %>
+                  문의처 &lt;<%= locals.supportEmail %>&gt;
+                <% } %>
               </td>
             </tr>
           </table>

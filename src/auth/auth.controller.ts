@@ -57,7 +57,8 @@ export class AuthController {
         password: {
           type: 'string',
           description: 'Users password',
-          example: '<password>',
+          format: 'password',
+          writeOnly: true,
         },
       },
     },
@@ -71,14 +72,12 @@ export class AuthController {
         accessToken: {
           type: 'string',
           description: 'access token',
-          example:
-            '<token>',
+          example: '<token>',
         },
         refreshToken: {
           type: 'string',
           description: 'refresh token',
-          example:
-            '<token>',
+          example: '<token>',
         },
       },
     },
@@ -105,14 +104,12 @@ export class AuthController {
         accessToken: {
           type: 'string',
           description: 'access token',
-          example:
-            '<token>',
+          example: '<token>',
         },
         refreshToken: {
           type: 'string',
           description: 'refresh token',
-          example:
-            '<token>',
+          example: '<token>',
         },
       },
     },

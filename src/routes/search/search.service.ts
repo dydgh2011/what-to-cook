@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
 import axios from 'axios';
@@ -10,8 +10,6 @@ export class SearchService {
   private g_key: string;
   private g_id: string;
   private baseUrl = 'https://customsearch.googleapis.com/customsearch/v1';
-  // const parsedUrl = new URL(url);
-  // return parsedUrl.hostname;
   constructor(private readonly configService: ConfigService) {
     this.openai = new OpenAI({
       apiKey: this.configService.get<string>('OPENAI_API_KEY'),
@@ -21,12 +19,21 @@ export class SearchService {
   }
 
   async search(ingredients: string) {
-    //check user's location (country);
-    const completion = await this.openai.chat.completions.create({
-      messages: [
-        {
-          role: 'system',
-          content: `
+    const content = await this.suggestDish(ingredients);
+    if (content.includes('ERROR')) {
+      return { result: 'ERROR', datas: [] };
+    }
+    const result = content.replace(/[.,]/g, '');
+    return { result, datas: await this.searchRecipe(result) };
+  }
+
+  private async suggestDish(ingredients: string): Promise<string> {
+    try {
+      const completion = await this.openai.chat.completions.create({
+        messages: [
+          {
+            role: 'system',
+            content: `
           You will get the list of food ingredients or just name of the food and your task is to provide the name of the dish that user can cook with the given food ingredients.
           if there is non food or food ingredients in the given list, you have to reply with "ERROR".
           if there is no dish that user can make with the given food ingredients, you have to reply with "ERROR".
@@ -36,82 +43,70 @@ export class SearchService {
           you must reply with only one dish name or ERROR.
           don't add any extra explanations.
           `,
-        },
-        {
-          role: 'assistant',
-          content: `
+          },
+          {
+            role: 'assistant',
+            content: `
                 Example: 
                 User: salt, 후추, egg
                 AI: 계란프라이
           `,
-        },
-        {
-          role: 'assistant',
-          content: `
+          },
+          {
+            role: 'assistant',
+            content: `
                 Example: 
                 User: samsung phone, onion, garlic
                 AI: ERROR
           `,
-        },
-        {
-          role: 'assistant',
-          content: `
+          },
+          {
+            role: 'assistant',
+            content: `
                 Example: 
                 User: salt 후추 egg
                 AI: 계란프라이
           `,
-        },
-        {
-          role: 'assistant',
-          content: `
+          },
+          {
+            role: 'assistant',
+            content: `
                 Example: 
                 User: 오늘 날씨가 어떄?
                 AI: ERROR
           `,
-        },
-        {
-          role: 'assistant',
-          content: `
+          },
+          {
+            role: 'assistant',
+            content: `
                 Example: 
                 User: 라면 국물, 계란, 돼지고기, 파, 당근, 오랜지
                 AI: 라면국물 계란찜
           `,
-        },
-        { role: 'user', content: ingredients },
-      ],
-      model: 'gpt-4',
-      n: 1,
-    });
-    let [content] = completion.choices.map((choice) => choice.message.content);
-
-    //check if the ai returns error
-    if (content.includes('ERROR')) {
-      //return user a error message (wrong input)
-      return {
-        result: 'ERROR',
-        datas: [],
-      };
+          },
+          { role: 'user', content: ingredients },
+        ],
+        model: 'gpt-4',
+        n: 1,
+      });
+      return completion.choices[0].message.content;
+    } catch {
+      throw new ServiceUnavailableException('Dish suggestions unavailable');
     }
-
-    content = content.replaceAll(' ', '+');
-    content = content.replaceAll('.', '');
-    content = content.replaceAll(',', '');
-
-    const datas = await this.searchRecipe(content);
-
-    content = content.replaceAll('+', ' ');
-    return {
-      result: content,
-      datas: datas,
-    };
   }
 
   async searchRecipe(dishName: string) {
     try {
       const datas = [];
-      const url = `${this.baseUrl}?key=${this.g_key}&cx=${this.g_id}&q=${dishName}+레시피&gl=${'ko'}&hl=${'ko'}`;
-
-      const response = await axios.get(url);
+      const response = await axios.get(this.baseUrl, {
+        params: {
+          key: this.g_key,
+          cx: this.g_id,
+          q: dishName + ' 레시피',
+          gl: 'ko',
+          hl: 'ko',
+        },
+      });
       if (response.data) {
         if (response.data.items) {
           const items = response.data.items;
@@ -148,9 +143,9 @@ export class SearchService {
       }
 
       return datas;
-    } catch (error) {
-      console.error('Error while fetching search results:', error);
-      throw new Error('Error while fetching search results');
+    } catch {
+      // Provider errors may include credentials and the original search query.
+      throw new ServiceUnavailableException('Recipe search unavailable');
     }
   }
 

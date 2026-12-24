@@ -1,26 +1,41 @@
-version: '3.8'
-
 services:
-  server:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - '80:80'
-    depends_on:
-      - db
   db:
-    image: postgres:14
-    restart: always
-    ports:
-      - '5432:5432'
+    image: postgres:16-alpine
     environment:
-      POSTGRES_USER: developer
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
-      POSTGRES_DB: postgres
+      POSTGRES_DB: ${DB_NAME:?Set DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 5s
+      retries: 20
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - dev-pg16:/var/lib/postgresql/data
+
+  server:
+    build: .
+    env_file: .development.env
+    environment:
+      NODE_ENV: development
+      HOST: 0.0.0.0
+      PORT: "3000"
+      DB_HOST: db
+      DB_PORT: "5432"
+      LOCAL_DB_SYNC: "true"
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    volumes:
+      - dev-uploads:/app/user_files
 
 volumes:
-  db-data:
-    driver: local
+  dev-pg16:
+  dev-uploads:

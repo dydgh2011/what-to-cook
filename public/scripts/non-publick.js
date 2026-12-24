@@ -17,8 +17,7 @@ async function check() {
         try {
           await sendGetRequest('/auth/refresh');
           return;
-        } catch (refreshError) {
-          console.error('Failed to refresh token:', refreshError);
+        } catch {
           window.location.href = '/sign';
           return;
         }

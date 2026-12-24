@@ -29,11 +29,12 @@ export class MailService {
 
     return await this.mailerService.sendMail({
       to: user.email,
-      from: this.configService.get<string>('SMTP_AUTH_USER'),
+      from: this.configService.get<string>('MAIL_USER'),
       subject: '오늘 뭐 해먹지? - 이메일 인증',
       template: 'email-verification',
       context: {
         baseURL: this.configService.get<string>('BASE_URL'),
+        supportEmail: this.configService.get<string>('SUPPORT_EMAIL'),
         token: token,
         emailIconCid,
         logoCid,
@@ -78,11 +79,12 @@ export class MailService {
     const mailHeaderCid = 'mailHeader';
     return await this.mailerService.sendMail({
       to: user.email,
-      from: this.configService.get<string>('SMTP_AUTH_USER'),
+      from: this.configService.get<string>('MAIL_USER'),
       subject: '오늘 뭐 해먹지? - 비밀번호 재설정',
       template: 'reset-password',
       context: {
         baseURL: this.configService.get<string>('BASE_URL'),
+        supportEmail: this.configService.get<string>('SUPPORT_EMAIL'),
         userId: user.verificationValue,
         token: token,
         emailIconCid,

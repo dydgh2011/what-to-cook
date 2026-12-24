@@ -16,7 +16,6 @@ axios.interceptors.request.use(
       if (refreshToken) {
         config.headers.authorization = `Bearer ${refreshToken}`;
       }
-      console.log('refresh token request');
       return config;
     } else {
       const accessToken = await getAccessToken();
@@ -47,10 +46,8 @@ axios.interceptors.response.use(
       try {
         await sendGetRequest('/auth/refresh');
         const originalRequest = error.config;
-        console.log('originalRequest is ', originalRequest);
         return axios(originalRequest);
-      } catch (refreshError) {
-        console.error('Failed to refresh token:', refreshError);
+      } catch {
         return Promise.reject(error);
       }
     }
@@ -187,17 +184,12 @@ async function deleteTokens() {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function sendGetRequest(url, data = {}) {
   return await new Promise((resolve, reject) => {
-    console.log(url);
-    console.log(data);
-
     axios
       .get(url, { params: data })
       .then((response) => {
-        console.log('GET: ', response.data);
         return resolve(response.data);
       })
       .catch((error) => {
-        console.log('GET ERROR: ', error.response.data.message);
         return reject(error);
       });
   });
@@ -205,7 +197,6 @@ async function sendGetRequest(url, data = {}) {
 
 async function getFile(url) {
   return await new Promise((resolve, reject) => {
-    console.log(url);
     axios({
       method: 'get',
       url: url,
@@ -234,25 +225,19 @@ async function setImage(url, elementId, alt = 'Alternative text') {
 //POST request
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function sendPostRequest(url, data = {}) {
-  console.log('url: ', url);
-  console.log('data: ', data);
   return await new Promise((resolve, reject) => {
     axios
       .post(url, data)
       .then((response) => {
-        console.log('POST: ', response.data);
         return resolve(response.data);
       })
       .catch((error) => {
-        console.log('POST: ', error.response.data.message);
         return reject(error);
       });
   });
 }
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function sendPostRequestWithForm(url, data = {}) {
-  console.log('url: ', url);
-  console.log('data: ', data);
   return await new Promise((resolve, reject) => {
     axios
       .post(url, data, {
@@ -261,11 +246,9 @@ async function sendPostRequestWithForm(url, data = {}) {
         },
       })
       .then((response) => {
-        console.log('POST: ', response.data);
         return resolve(response.data);
       })
       .catch((error) => {
-        console.log('POST: ', error.response.data.message);
         return reject(error);
       });
   });
@@ -274,8 +257,6 @@ async function sendPostRequestWithForm(url, data = {}) {
 //PUT request
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function sendPutRequest(url, data = {}) {
-  console.log('url: ', url);
-  console.log('data: ', data);
   return await new Promise((resolve, reject) => {
     axios
       .put(url, data, {
@@ -284,11 +265,9 @@ async function sendPutRequest(url, data = {}) {
         },
       })
       .then((response) => {
-        console.log('PUT: ', response.data);
         return resolve(response.data);
       })
       .catch((error) => {
-        console.log('PUT: ', error.response.data.message);
         return reject(error);
       });
   });
@@ -297,17 +276,13 @@ async function sendPutRequest(url, data = {}) {
 //DELETE request
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 async function sendDeleteRequest(url, data = {}) {
-  console.log('url: ', url);
-  console.log('data: ', { data });
   return await new Promise((resolve, reject) => {
     axios
       .delete(url, { data })
       .then((response) => {
-        console.log('DELETE: ', response.data);
         return resolve(response.data);
       })
       .catch((error) => {
-        console.log('DELETE: ', error.response.data.message);
         return reject(error);
       });
   });
@@ -549,8 +524,8 @@ async function getPayloadAccessToken() {
     const token = await getAccessToken();
     const payload = parseJwt(token);
     return payload;
-  } catch (error) {
-    console.log(error.response.data.message);
+  } catch {
+    return undefined;
   }
 }
 
@@ -560,8 +535,8 @@ async function getPayloadRefreshToken() {
     const token = await getRefreshToken();
     const payload = parseJwt(token);
     return payload;
-  } catch (error) {
-    console.log(error.response.data.message);
+  } catch {
+    return undefined;
   }
 }
 
@@ -592,7 +567,6 @@ async function checkExpired() {
   const payload = await getPayloadAccessToken();
   const expirationTime = payload.exp * 1000 - 10000;
   if (Date.now() >= expirationTime) {
-    console.log('refreshed');
     await sendGetRequest('/auth/refresh');
   }
 }

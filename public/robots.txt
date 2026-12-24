@@ -2,5 +2,3 @@ User-agent: *
 Disallow: /board/
 Disallow: /logIn/
 Disallow: /signUp/
-
-Sitemap: https://example.invalid/sitemap.xml

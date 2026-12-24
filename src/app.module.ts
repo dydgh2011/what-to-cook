@@ -39,13 +39,17 @@ import { NotificationModule } from './routes/notification/notification.module';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: async (configService: ConfigService) => {
-        let obj: TypeOrmModuleOptions = {
+        const options: TypeOrmModuleOptions = {
           type: 'postgres',
           host: configService.get('postgres.host'),
           port: configService.get('postgres.port'),
           username: configService.get('postgres.username'),
           password: configService.get('postgres.password'),
           database: configService.get('postgres.database'),
+          logging: false,
+          synchronize:
+            process.env.NODE_ENV === 'development' &&
+            process.env.LOCAL_DB_SYNC === 'true',
           entities: [
             ClaimEntity,
             CommentEntity,
@@ -56,18 +60,7 @@ import { NotificationModule } from './routes/notification/notification.module';
             UserEntity,
           ],
         };
-        if (process.env.NODE_ENV === 'development') {
-          obj = Object.assign(obj, {
-            syncronize: false,
-            logging: true,
-          });
-        } else {
-          obj = Object.assign(obj, {
-            syncronize: false,
-            logging: false,
-          });
-        }
-        return obj;
+        return options;
       },
     }),
     ThrottlerModule.forRoot([

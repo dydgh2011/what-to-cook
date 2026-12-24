@@ -1,0 +1,38 @@
+name: Container checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_FILE: docker-compose.dev.yml
+      COMPOSE_PROJECT_NAME: what-to-cook-ci
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Generate disposable local credentials
+        run: node scripts/init-local.cjs
+      - name: Build and start the local stack
+        run: docker compose --env-file .development.env up --build --wait --wait-timeout 150
+      - name: Check pages, database and runtime isolation
+        run: |
+          node --test test/pages.smoke.cjs
+          docker compose --env-file .development.env exec -T db sh -ec 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1 -c "SELECT 1 FROM public.\"user\" LIMIT 0"'
+          docker compose --env-file .development.env exec -T server sh -ec '
+            test "$(id -u)" != 0
+            test -w /app/user_files
+            test ! -e /app/.development.env
+            test ! -e /app/.git
+            test ! -e /app/private_key
+            test ! -e /app/src
+          '

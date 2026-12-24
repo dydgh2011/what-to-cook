@@ -1,4 +1,4 @@
-import { HttpAdapterHost, NestFactory } from '@nestjs/core';
+import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import {
   DocumentBuilder,
@@ -9,45 +9,19 @@ import { NestExpressApplication } from '@nestjs/platform-express';
 import { join } from 'path';
 import { ValidationPipe } from '@nestjs/common';
 import * as basicAuth from 'express-basic-auth';
-import * as Sentry from '@sentry/node';
-import { nodeProfilingIntegration } from '@sentry/profiling-node';
-import { SentryFilter } from './filters/sentry.filter';
 import * as cookieParser from 'cookie-parser';
 import * as session from 'express-session';
 
 async function bootstrap() {
-  if (process.env.NODE_ENV === 'production') {
-    Sentry.init({
-      dsn: process.env.SENTRY_DSN,
-      integrations: [nodeProfilingIntegration()],
-      tracesSampleRate: 1.0,
-      profilesSampleRate: 1.0,
-      debug: true,
-    });
-  }
-
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  if (process.env.NODE_ENV === 'development') {
-    app.use(
-      '/api*',
-      basicAuth({
-        challenge: true,
-        users: {
-          [process.env.API_DOCS_USER]: process.env.API_DOCS_PASSWORD,
-        },
-      }),
-    );
-  }
+  const { API_DOCS_USER, API_DOCS_PASSWORD, SESSION_SECRET } = process.env;
+  if (!SESSION_SECRET) throw new Error('SESSION_SECRET is required');
 
-  if (process.env.NODE_ENV === 'production') {
-    const { httpAdapter } = app.get(HttpAdapterHost);
-    app.useGlobalFilters(new SentryFilter(httpAdapter));
-  }
   app.use(cookieParser());
   app.use(
     session({
-      secret: process.env.SESSION_SECRET,
+      secret: SESSION_SECRET,
       resave: false,
       saveUninitialized: false,
     }),
@@ -62,9 +36,22 @@ async function bootstrap() {
       forbidNonWhitelisted: true,
     }),
   );
-  // app.useGlobalFilters(new HttpExceptionFilter());
 
-  if (process.env.NODE_ENV === 'development') {
+  if (
+    process.env.NODE_ENV === 'development' &&
+    API_DOCS_USER &&
+    API_DOCS_PASSWORD
+  ) {
+    app.use(
+      '/api*',
+      basicAuth({
+        challenge: true,
+        users: {
+          [API_DOCS_USER]: API_DOCS_PASSWORD,
+        },
+      }),
+    );
+
     const config = new DocumentBuilder()
       .setTitle('What To Cook API')
       .setDescription('API description for What To Cook application.')
@@ -75,7 +62,7 @@ async function bootstrap() {
 
     const customOptions: SwaggerCustomOptions = {
       swaggerOptions: {
-        persistAuthorization: true,
+        persistAuthorization: false,
       },
     };
 
@@ -83,6 +70,9 @@ async function bootstrap() {
     SwaggerModule.setup('api', app, document, customOptions);
   }
 
-  await app.listen(80);
+  await app.listen(
+    Number(process.env.PORT || 3000),
+    process.env.HOST || '127.0.0.1',
+  );
 }
 bootstrap();

@@ -138,7 +138,6 @@ export class BoardController {
       throw new NotFoundException('No id given!');
     }
     const post = await this.boardService.getPost(id);
-    console.log('post is', post);
     if (!post) {
       throw new Error('Post not found!');
     }

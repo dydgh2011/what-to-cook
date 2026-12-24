@@ -1,14 +1,12 @@
 {
   "name": "what-to-cook",
   "version": "2.0.0",
-  "homepage": "https://example.invalid/",
   "bugs": {
     "url": "https://github.com/dydgh2011/what-to-cook/issues"
   },
   "description": "What To Cook serves you a recipe based on the ingredients you have at home.",
   "author": {
     "name": "Yongho (Mark) Nam",
-    "email": "cook@example.com",
     "url": "https://github.com/dydgh2011"
   },
   "private": true,
@@ -20,7 +18,7 @@
   "scripts": {
     "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start:dev": "STAGE=local cross-env NODE_ENV=development nest start --watch",
+    "start:dev": "cross-env STAGE=local NODE_ENV=development nest start --watch",
     "start:debug": "cross-env NODE_ENV=development nest start --debug --watch",
     "start:prod": "cross-env NODE_ENV=production node dist/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
@@ -34,8 +32,7 @@
     "migration:generate": "yarn typeorm migration:generate ./src/database/migrations/Migration",
     "migration:run": "yarn typeorm migration:run",
     "migration:revert": "yarn typeorm migration:revert",
-    "seed:run": "ts-node -r tsconfig-paths/register ./node_modules/typeorm-extension/bin/cli.cjs seed:run",
-    "sentry:sourcemaps": "sentry-cli sourcemaps inject --org yongho-nam --project what-to-cook ./dist && sentry-cli sourcemaps upload --org yongho-nam --project what-to-cook ./dist"
+    "seed:run": "ts-node -r tsconfig-paths/register ./node_modules/typeorm-extension/bin/cli.cjs seed:run"
   },
   "dependencies": {
     "@nestjs-modules/mailer": "^2.0.2",
@@ -48,9 +45,6 @@
     "@nestjs/swagger": "^7.3.0",
     "@nestjs/throttler": "^5.1.2",
     "@nestjs/typeorm": "^10.0.2",
-    "@sentry/cli": "^2.31.0",
-    "@sentry/node": "^7.109.0",
-    "@sentry/profiling-node": "^7.109.0",
     "axios": "^1.6.8",
     "bcrypt": "^5.1.1",
     "cheerio": "^1.0.0-rc.12",

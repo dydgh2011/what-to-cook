@@ -98,7 +98,8 @@ export class LocalSignUpReqDTO {
     required: true,
     description:
       'users password, password must be Minimum eight and maximum 50 characters, at least one uppercase letter, one lowercase letter, one number and one special character',
-    example: '<password>',
+    format: 'password',
+    writeOnly: true,
   })
   @IsNotEmpty()
   @Matches(
@@ -132,7 +133,8 @@ export class ResetPasswordReqDto {
     required: true,
     description:
       'users new password, password must be Minimum eight and maximum 50 characters, at least one uppercase letter, one lowercase letter, one number and one special character',
-    example: '<password>',
+    format: 'password',
+    writeOnly: true,
   })
   @IsNotEmpty()
   @Matches(
