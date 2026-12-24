@@ -1,5 +1,6 @@
 {
- "name": "App",
+ "name": "What to Cook",
+ "short_name": "What to Cook",
  "icons": [
   {
    "src": "\/android-icon-36x36.png",

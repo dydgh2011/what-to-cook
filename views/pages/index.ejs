@@ -1,9 +1,11 @@
-<script src="/scripts/leader-line.min.js"></script>
 <%- include('header') %>
+<script src="/scripts/leader-line.min.js"></script>
 <div
   class="main-text search-container mx-2 mt-4 mx-lg-5 mt-lg-5 mb-0 lh-sm main-container"
 >
-  <p class="text-start main-text mb-0">분명 냉장고에</p>
+  <h1 class="text-start mb-0">
+    <label for="textarea">What's in your fridge?</label>
+  </h1>
   <div class="search text-center container" id="container">
     <form action="/search" id="myForm">
       <textarea
@@ -11,7 +13,7 @@
         spellcheck="false"
         class="text-center container__textarea"
         name="search"
-        placeholder="계란, 소금, 후추, 당근"
+        placeholder="Eggs, rice, scallions"
         autocomplete="off"
         maxlength="50"
         minlength="1"
@@ -20,25 +22,28 @@
       ></textarea>
     </form>
   </div>
-  <p class="text-end main-text mb-0">이(가) 있었는데...</p>
   <div class="d-grid gap-2 d-flex justify-content-end">
     <button
       class="btn submit-button px-4 pb-0 pt-2"
       id="submit-button"
       onclick="submitButtonEvent()"
     >
-      검색
+      Find a dish
     </button>
   </div>
+  <% if (locals.sampleSearches) { %>
+    <%- include('../components/sample-notice.ejs') %>
+  <% } else { %>
   <div class="guideline-back" id="guidelineBack" style="display: none"></div>
   <div
     class="guideline py-3 px-3 text-center"
     id="guideline"
     style="display: none"
   >
-    회색 글씨가 있는 곳을 클릭하고 음식 재료를 입력한 후 엔터 또는 검색 버튼을
-    누르면 검색 결과를 확인할 수 있습니다.
+    Click the gray text and type your ingredients. Then press Enter or
+    "Find a dish" to see what you can cook.
   </div>
+  <% } %>
 </div>
 <%- include('../components/alert-popup.ejs') %>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -61,14 +66,14 @@
     const button = document.getElementById('submit-button');
     const txtarea = document.getElementById('textarea');
 
-    if (txtarea.value.length < 1) {
-      alertPopup('최소 1글자 이상 입력해주세요.');
+    if (txtarea.value.trim().length < 1) {
+      alertPopup('Add at least one ingredient.');
       return;
     } else if (txtarea.value.length > 50) {
-      alertPopup('최대 50글자까지 입력 가능합니다.');
+      alertPopup('Keep your list to 50 characters or fewer.');
       return;
     } else if (button.disabled) {
-      alertPopup('검색 중입니다. 잠시만 기다려주세요.');
+      alertPopup('Your search is running. Please wait a moment.');
       return;
     } else {
       document.getElementById('myForm').submit();
@@ -93,6 +98,9 @@
     textarea.style.height = textarea.scrollHeight + 'px';
   }
   adjustingTextareaHeight('textarea');
+  // the text wraps differently after a resize or once the web font arrives
+  window.addEventListener('resize', () => adjustingTextareaHeight('textarea'));
+  document.fonts.ready.then(() => adjustingTextareaHeight('textarea'));
 
   // custom cursor
   document.addEventListener('DOMContentLoaded', () => {
@@ -162,9 +170,9 @@
   });
 
   // show guideline if the user visit this website first time
-  if (!document.cookie.includes('visited=true')) {
-    // show guideline
-    const guideline = document.getElementById('guideline');
+  // (demo mode has no guideline because the sample notice explains the search)
+  const guideline = document.getElementById('guideline');
+  if (guideline && !document.cookie.includes('visited=true')) {
     guideline.style.display = 'block';
 
     const guidelineBack = document.getElementById('guidelineBack');
@@ -230,6 +238,7 @@
   document.getElementById('textarea').addEventListener('blur', () => {
     document.getElementsByClassName('container__cursor')[0].style.display =
       'none';
-    document.getElementById('textarea').placeholder = '계란, 소금, 후추, 당근';
+    document.getElementById('textarea').placeholder =
+      'Eggs, rice, scallions';
   });
 </script>

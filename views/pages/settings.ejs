@@ -1,19 +1,19 @@
-<%- include('header') %>
+<%- include('header', { title: 'Settings' }) %>
 <div class="main-text mt-xxl-5 mb-0 lh-sm main-container">
   <div class="post-form-container mx-xl-auto mb-xxl-5">
-    <div class="post-form-title text-center">User Settings</div>
+    <div class="post-form-title text-center">Settings</div>
     <form action="" class="post-form">
-      <label>배경 사진 : </label>
+      <label>Cover photo</label>
       <div class="file-upload-container">
         <input
           id="coverPicture-upload-name"
           class="custom-file-upload upload-name"
-          value="첨부파일"
-          placeholder="첨부파일"
+          value="No file selected"
+          placeholder="No file selected"
           readonly
         />
         <label for="coverPicture" class="custom-file-upload-button"
-          >파일찾기</label
+          >Choose file</label
         >
         <input type="file" id="coverPicture" />
         <img
@@ -29,17 +29,17 @@
         />
       </div>
 
-      <label>프로필 사진 : </label>
+      <label>Profile photo</label>
       <div class="file-upload-container">
         <input
           id="profilePicture-upload-name"
           class="custom-file-upload upload-name"
-          value="첨부파일"
-          placeholder="첨부파일"
+          value="No file selected"
+          placeholder="No file selected"
           readonly
         />
         <label for="profilePicture" class="custom-file-upload-button"
-          >파일찾기</label
+          >Choose file</label
         >
         <input type="file" id="profilePicture" />
         <img
@@ -55,7 +55,7 @@
         />
       </div>
 
-      <label for="username">이름 : </label>
+      <label for="username">Username</label>
       <input
         type="text"
         name="username"
@@ -66,7 +66,7 @@
         spellcheck="false"
       />
 
-      <label for="tastes">음식 취향 : </label>
+      <label for="tastes">Food preferences</label>
       <input
         type="text"
         name="tastes"
@@ -79,19 +79,11 @@
 
       <div class="apply-button-container">
         <button class="setting-apply-button setting-button" id="submit-button">
-          변경사항 적용
+          Save changes
         </button>
       </div>
 
       <div class="toggle-container">
-        <div class="button-container">
-          <button
-            class="reset-password-button setting-button"
-            id="language-setting"
-          >
-            언어 설정
-          </button>
-        </div>
         <div
           class="button-container"
           id="reset-password-button-container"
@@ -101,12 +93,12 @@
             class="reset-password-button setting-button"
             id="reset-password"
           >
-            비밀번호 재설정
+            Reset password
           </button>
         </div>
         <div class="button-container">
           <button class="logout-button setting-button" id="logout">
-            로그아웃
+            Sign out
           </button>
         </div>
         <div class="button-container">
@@ -114,7 +106,7 @@
             class="delete-account-button setting-button"
             id="delete-account"
           >
-            계정 삭제
+            Delete account
           </button>
         </div>
       </div>
@@ -138,7 +130,7 @@
           'Invalid file type. Please select an image file (jpeg, png, webp).',
         );
         $('#profilePicture').val('');
-        $('#profilePicture-upload-name').val('첨부파일');
+        $('#profilePicture-upload-name').val('No file selected');
         $('#profilePicture-imagePreview').css('display', 'none');
         return;
       }
@@ -146,7 +138,7 @@
       if (file.size > maxSizeInBytes) {
         alert('File size exceeds 2MB. Please select a smaller file.');
         $('#profilePicture').val('');
-        $('#profilePicture-upload-name').val('첨부파일');
+        $('#profilePicture-upload-name').val('No file selected');
         $('#profilePicture-imagePreview').css('display', 'none');
         return;
       }
@@ -175,7 +167,7 @@
           'Invalid file type. Please select an image file (jpeg, png, webp).',
         );
         $('#coverPicture').val('');
-        $('#coverPicture-upload-name').val('첨부파일');
+        $('#coverPicture-upload-name').val('No file selected');
         $('#coverPicture-imagePreview').css('display', 'none');
         return;
       }
@@ -183,7 +175,7 @@
       if (file.size > maxSizeInBytes) {
         alert('File size exceeds 2MB. Please select a smaller file.');
         $('#coverPicture').val('');
-        $('#coverPicture-upload-name').val('첨부파일');
+        $('#coverPicture-upload-name').val('No file selected');
         $('#coverPicture-imagePreview').css('display', 'none');
         return;
       }
@@ -225,15 +217,15 @@
 
     // Check validation
     if (username.length < 1) {
-      alertPopup('이름을 최소 1글자 이상 입력해주세요.');
+      alertPopup('Enter a username.');
       return;
     }
-    if (username.length > 25) {
-      alertPopup('이름은 최대 50글자 입니다.');
+    if (username.length > 50) {
+      alertPopup('Usernames can be up to 50 characters.');
       return;
     }
-    if (tastes.length > 50) {
-      alertPopup('음식 취향은 최대 200글자 입니다.');
+    if (tastes.length > 200) {
+      alertPopup('Food preferences can be up to 200 characters.');
       return;
     }
 
@@ -259,7 +251,7 @@
       try {
         await sendPutRequest('/user/', formData);
         hideLoading();
-        messagePopup('유저 정보 업데이트 완료', () => {
+        messagePopup('Your settings have been saved.', () => {
           window.location.href = '/profile';
         });
       } catch (error) {
@@ -313,7 +305,7 @@
         data,
       );
       hideLoading();
-      messagePopup('비밀번호 재설정 이메일 전송 완료');
+      messagePopup('Password reset email sent.');
     } catch (error) {
       hideLoading();
       errorPopup(error.response.data.message);
@@ -332,7 +324,7 @@
 
   function logOutPopup() {
     event.preventDefault();
-    questionPopup('정말 로그아웃 하시겠습니까?', '네', '아니요', logOut, () => {
+    questionPopup('Sign out of your account?', 'Yes', 'No', logOut, () => {
       return;
     });
   }
@@ -344,7 +336,7 @@
       await sendDeleteRequest('/user');
       await deleteTokens();
       hideLoading();
-      messagePopup('계정이 삭제 되었습니다', () => {
+      messagePopup('Your account has been deleted.', () => {
         window.location.href = '/';
       });
     } catch (error) {
@@ -356,9 +348,9 @@
   function deleteUserPopup() {
     event.preventDefault();
     questionPopup(
-      '정말 해당 계정을 삭제 하시겠습니까?',
-      '네',
-      '아니요',
+      'Delete your account?',
+      'Yes',
+      'No',
       deleteUser,
       () => {
         return;
@@ -369,29 +361,4 @@
     .getElementById('delete-account')
     .addEventListener('click', deleteUserPopup);
 
-  function setLanguage(language) {
-    document.cookie = `language=${language}`;
-    changeLanguage();
-  }
-  function languageSettingPopUp() {
-    event.preventDefault();
-    questionPopup(
-      `어느 언어를 사용하시겠습니까?  <br> Which language would you like to use?`,
-      '영어 / English',
-      '한국어 / Korean',
-      () => {
-        setLanguage('english');
-        return;
-      },
-      () => {
-        setLanguage('korean');
-        return;
-      },
-    );
-  }
-  // document.getElementById('language-setting').addEventListener('click',languageSettingPopUp);
-  document.getElementById('language-setting').addEventListener('click', () => {
-    event.preventDefault();
-    messagePopup('--ON DEVELOPMENT--');
-  });
 </script>

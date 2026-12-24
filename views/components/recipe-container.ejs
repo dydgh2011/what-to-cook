@@ -1,15 +1,20 @@
+<% const fallbackImage = '/img/what-to-eat-favicon-black.svg'; %>
 <div class="result-link-container mb-3">
   <div class="row link-card">
-    <div class="col-md-3 col-12 text-center ">
-        <a href=<%- data.link %> target="_blank" class="">
-            <img class="link-thumbnail mx-auto mt-3 mb-0 my-md-3" src="<%- data.thumbnail %>" class="img-fluid rounded-start" alt="..." onerror="this.src='img/what-to-eat-favicon-black.svg'">
-        </a>
+    <div class="col-md-3 col-12 text-center">
+      <a href="<%= data.link %>" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+        <img class="link-thumbnail <%= data.thumbnail ? '' : 'link-thumbnail-fallback' %> mx-auto mt-3 mb-0 my-md-3" src="<%= data.thumbnail || fallbackImage %>" alt="" onerror="this.onerror = null; this.classList.add('link-thumbnail-fallback'); this.src = '<%= fallbackImage %>';" />
+      </a>
     </div>
     <div class="col-md-9 col-12">
-        <div class="card-body ms-md-4 my-3 ms-lg-5">
-            <h5 class="card-title mb-2"><a href=<%- data.link %> target="_blank"><img class="link-icon me-2" src="<%- data.favicon %>" alt="" onerror="this.style.display = 'none';" /><%- data.webName %></a></h5>
-            <a href=<%- data.link %> target="_blank"><p class="card-text"><%- data.title %></p></a>
-        </div>
+      <div class="card-body ms-md-4 my-3 ms-lg-5">
+        <a href="<%= data.link %>" target="_blank" rel="noopener noreferrer">
+          <h2 class="card-title mb-2">
+            <% if (data.favicon) { %><img class="link-icon me-2" src="<%= data.favicon %>" alt="" onerror="this.style.display = 'none';" /><% } %><%= data.webName || data.link %>
+          </h2>
+          <p class="card-text"><%= data.title || data.link %></p>
+        </a>
+      </div>
     </div>
   </div>
 </div>

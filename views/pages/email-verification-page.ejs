@@ -1,27 +1,27 @@
-<%- include('form-header') %>
+<%- include('form-header', { title: 'Check your inbox' }) %>
 <div class="container" id="container">
   <div class="header-text text-center">
     <div class="decorator">--</div>
-    사용자님의 이메일로 인증 이메일을 보냈습니다
+    We sent you a verification email
     <div class="decorator">--</div>
   </div>
 
   <div class="description-text text-center mb-3">
-    이메일 인증을 위해 이메일을 확인해 주세요. <br />
-    이메일 전송은 최대 3분이 걸릴 수 있습니다.
+    Open the message to verify your address. <br />
+    It can take up to 3 minutes to arrive.
   </div>
   <div class="description-text text-center">
-    만약 이메일을 못 받으셨다면 아래의 버튼을 눌러 주세요.
+    Didn't get it? Send it again.
   </div>
   <div class="text-center">
-    <button class="resend-button px-4 mb-4" onclick="resend()">재전송</button>
+    <button class="resend-button px-4 mb-4" onclick="resend()">Resend</button>
   </div>
 
   <div class="description-text text-center">
-    이메일 인증 후 아래의 버튼을 눌러 주세요.
+    Already verified? Continue below.
   </div>
   <div class="text-center">
-    <button class="check-button px-4" onclick="check()">확인</button>
+    <button class="check-button px-4" onclick="check()">Continue</button>
   </div>
 </div>
 <%- include('../components/loading.ejs') %> <%-
@@ -57,7 +57,7 @@ include('../components/alert-popup.ejs') %>
     try {
       showLoading();
       await sendGetRequest('auth/resend-verification-email');
-      messagePopup('재전송 완료');
+      messagePopup('Verification email sent.');
     } catch (error) {
       alertPopup(error.response.data.message);
     } finally {
@@ -74,7 +74,7 @@ include('../components/alert-popup.ejs') %>
         await sendGetRequest('/auth/refresh');
         window.location.href = '/';
       } else {
-        alertPopup('아직 이메일 인증이 완료되지 않았습니다.');
+        alertPopup("Your email isn't verified yet.");
       }
     } catch (error) {
       alertPopup(error.response.data.message);

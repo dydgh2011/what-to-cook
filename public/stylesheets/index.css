@@ -536,6 +536,46 @@ label {
   color: white;
 }
 
+/* demo mode */
+.main-text .sample-notice,
+.main-text .sample-notice *,
+.main-text .search-again {
+  font-family: 'GmarketSansMedium', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.main-text .sample-notice {
+  margin-top: 1.5rem;
+}
+.main-text .sample-notice li {
+  display: inline-block;
+  order: 0; /* the mobile menu rules reorder every list */
+  margin: 0 0.5rem 0.5rem 0;
+}
+.main-text .sample-notice li a {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--black);
+  border-radius: 10px;
+  background-color: var(--light-olivine);
+}
+.main-text .search-again {
+  text-decoration: underline;
+}
+.main-text .sample-notice .sample-badge {
+  display: inline-block;
+  padding: 0 0.5rem;
+  margin-right: 0.25rem;
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  background-color: var(--yellow-orange);
+}
+
+.link-card .link-thumbnail-fallback {
+  object-fit: contain;
+}
+
 /* responsive */
 /* extra small (mobile)*/
 @media (576px > width) {
@@ -3220,6 +3260,13 @@ label {
 
 /* large */
 @media (992px <= width < 1200px) {
+  #brand {
+    font-size: 1.4rem;
+  }
+  .nav-link {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
   .main-text * {
     font-weight: 700;
     font-family: 'SBAggroB';

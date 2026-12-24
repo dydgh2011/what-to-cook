@@ -1,65 +1,65 @@
-<%- include('form-header') %>
+<%- include('form-header', { title: 'Sign in' }) %>
 <div class="container" id="container">
   <div class="form-container sign-up-container">
     <form id="signUpForm" action="/auth/signup">
-      <h1>회원가입</h1>
+      <h1>Sign up</h1>
       <div class="social-container">
         <a href="/auth/google" class="image-link">
-          <img src="/img/google.png" class="social my-auto"></img>
+          <img src="/img/google.png" alt="Continue with Google" class="social my-auto"></img>
         </a>
         <a href="/auth/facebook" class="image-link">
-          <img src="/img/facebook.png" class="social my-auto"></img>
+          <img src="/img/facebook.png" alt="Continue with Facebook" class="social my-auto"></img>
         </a>
         <a href="/auth/twitter" class="image-link">
-          <img src="/img/twitter.png" lass="social my-auto"></img>
+          <img src="/img/twitter.png" alt="Continue with Twitter" lass="social my-auto"></img>
         </a>
       </div>
-      <input name="username" type="username" placeholder="닉네임" maxlength="50" required/>
-      <input name="verificationValue" type="verificationValue" placeholder="아이디" maxlength="50" required/>
-      <input name="email" type="email" placeholder="이메일" />
-      <input name="password" type="password" placeholder="비밀번호" maxlength="50" minlength="8" required/>
+      <input name="username" type="username" placeholder="Username" aria-label="Username" maxlength="50" required/>
+      <input name="verificationValue" type="verificationValue" placeholder="ID" aria-label="ID" maxlength="50" required/>
+      <input name="email" type="email" placeholder="Email" aria-label="Email" />
+      <input name="password" type="password" placeholder="Password" aria-label="Password" maxlength="50" minlength="8" required/>
       <div class="ask onSmall">
-        이미 계정이 있으신가요? <a id="signInS" class="pf aLink">로그인</a>
+        Already have an account? <a id="signInS" class="pf aLink">Sign in</a>
       </div>
-      <button class="submit-button">회원가입</button>
+      <button class="submit-button">Sign up</button>
     </form>
   </div>
   <div class="form-container sign-in-container">
     <form id="signInForm" action="/auth/signin">
-      <h1>로그인</h1>
+      <h1>Sign in</h1>
       <div class="social-container">
         <a href="/auth/google" class="image-link">
-          <img src="/img/google.png" class="social my-auto"></img>
+          <img src="/img/google.png" alt="Continue with Google" class="social my-auto"></img>
         </a>
         <a href="/auth/facebook" class="image-link">
-          <img src="/img/facebook.png" class="social my-auto"></img>
+          <img src="/img/facebook.png" alt="Continue with Facebook" class="social my-auto"></img>
         </a>
         <a href="/auth/twitter" class="image-link">
-          <img src="/img/twitter.png"  class="social my-auto"></img>
+          <img src="/img/twitter.png" alt="Continue with Twitter"  class="social my-auto"></img>
         </a>      
       </div>
-      <input name="localId" type="localId" placeholder="아이디"/>
-      <input name="password" type="password" placeholder="비밀번호"/>
+      <input name="localId" type="localId" placeholder="ID" aria-label="ID"/>
+      <input name="password" type="password" placeholder="Password" aria-label="Password"/>
       <div class="ask">
-        비밀번호를 잊어버리셨나요? <a onclick="resetPassword()" class="pf aLink" style="cursor: pointer;">비밀번호 재설정</a>
+        Forgot your password? <a onclick="resetPassword()" class="pf aLink" style="cursor: pointer;">Reset it</a>
       </div>
       <div class="ask onSmall">
-        계정이 없으신가요? <a id="signUpS" class="pf aLink">회원가입</a>
+        New here? <a id="signUpS" class="pf aLink">Sign up</a>
       </div>
-      <button class="submit-button">로그인</button>
+      <button class="submit-button">Sign in</button>
     </form>
   </div>
   <div class="overlay-container">
     <div class="overlay">
       <div class="overlay-panel overlay-left">
-        <h1>이미 계정이 있으신가요?</h1>
-        <p>다시 오셔서 환영해요!</p>
-        <button class="ghost" id="signIn">로그인</button>
+        <h1>Already have an account?</h1>
+        <p>Welcome back!</p>
+        <button class="ghost" id="signIn">Sign in</button>
       </div>
       <div class="overlay-panel overlay-right">
-        <h1>처음 이신가요?</h1>
-        <p>회원가입 하셔서 레시피를 공유해 보세요!</p>
-        <button class="ghost" id="signUp">회원가입</button>
+        <h1>New here?</h1>
+        <p>Create an account to share your recipes.</p>
+        <button class="ghost" id="signUp">Sign up</button>
       </div>
     </div>
   </div>
@@ -133,7 +133,7 @@
       errorPopup(error.response.data.message);
     }finally{
       hideLoading();
-      messagePopup('비밀번호 재설정 이메일 전송 완료')
+      messagePopup('Password reset email sent.')
     }
   }
 </script>

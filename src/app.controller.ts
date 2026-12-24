@@ -1,4 +1,5 @@
 import { Controller, Get, Render } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import {
   ApiExtraModels,
   ApiOperation,
@@ -7,7 +8,7 @@ import {
 } from '@nestjs/swagger';
 import { Public } from './decorators/public.decorator';
 import { IsPage } from './decorators/page.decorator';
-import { MailService } from './mail/mail.service';
+import { SAMPLE_SEARCHES } from './routes/search/providers/sample-dishes';
 import { TokenPayload } from './auth/dto/req.dto';
 import { ClaimEntity } from './entities/claim.entity';
 
@@ -15,7 +16,7 @@ import { ClaimEntity } from './entities/claim.entity';
 @ApiTags('Pages')
 @Controller()
 export class AppController {
-  constructor(private mailService: MailService) {}
+  constructor(private readonly configService: ConfigService) {}
 
   @ApiOperation({
     summary: 'Index Page',
@@ -29,7 +30,10 @@ export class AppController {
   @IsPage()
   @Get('')
   @Render('pages/index')
-  async root() {}
+  root() {
+    const sample = this.configService.get('search.mode') === 'sample';
+    return { sampleSearches: sample ? SAMPLE_SEARCHES : null };
+  }
 
   @ApiOperation({
     summary: 'About Page',

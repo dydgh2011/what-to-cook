@@ -1,22 +1,22 @@
-<%- include('header') %>
+<%- include('header', { title: 'Edit post' }) %>
     <div class="main-text mt-xxl-5 mb-0 lh-sm main-container">
       <div class="post-form-container mx-xl-auto mb-xxl-5">
-        <div class="post-form-title text-center">Update Post Form</div>
+        <div class="post-form-title text-center">Edit Post</div>
         <form action="" class="post-form">
-          <label>썸네일 : </label>
+          <label>Thumbnail</label>
           <div class="file-upload-container">
             <input
               class="custom-file-upload upload-name"
-              value="첨부파일"
-              placeholder="첨부파일"
+              value="No file selected"
+              placeholder="No file selected"
               readonly
             />
-            <label for="file" class="custom-file-upload-button">파일찾기</label>
+            <label for="file" class="custom-file-upload-button">Choose file</label>
             <input type="file" id="file" />
             <img
               id="imagePreview"
               src="#"
-              alt="Image Preview"
+              alt="Thumbnail preview"
               style="
                 display: none;
                 width: 200px;
@@ -26,7 +26,7 @@
             />
           </div>
 
-          <label for="title">제목 : </label>
+          <label for="title">Title</label>
           <input
             type="text"
             name="title"
@@ -37,7 +37,7 @@
             spellcheck="false"
           />
 
-          <label for="description">간략한 설명 : </label>
+          <label for="description">Short description</label>
           <input
             type="text"
             name="description"
@@ -48,7 +48,7 @@
             spellcheck="false"
           />
 
-          <label for="content">내용 : </label>
+          <label for="content">Content</label>
           <textarea
             name="content"
             id="content"
@@ -58,7 +58,7 @@
             spellcheck="false"
           ></textarea>
         </form>
-        <button class="post-upload-button mx-auto" onclick="submitButtonEvent()" id="submit-button">업로드</button>
+        <button class="post-upload-button mx-auto" onclick="submitButtonEvent()" id="submit-button">Save changes</button>
       </div>
     </div>
 <%- include('footer') %>
@@ -77,7 +77,7 @@
             'Invalid file type. Please select an image file (jpeg, png, jpg).',
         );
         $('#file').val('');
-        $('.upload-name').val('첨부파일');
+        $('.upload-name').val('No file selected');
         $('#imagePreview').css('display', 'none');
         return;
         }
@@ -85,7 +85,7 @@
         if (file.size > maxSizeInBytes) {
         errorPopup('File size exceeds 2MB. Please select a smaller file.');
         $('#file').val('');
-        $('.upload-name').val('첨부파일');
+        $('.upload-name').val('No file selected');
         $('#imagePreview').css('display', 'none');
         return;
         }
@@ -124,27 +124,27 @@
 
     // check validation
     if(title.length < 1) {
-        alertPopup('제목을 최소 1글자 이상 입력해주세요.');
+        alertPopup('Add a title.');
         return;
     }
     if(title.length > 25) {
-        alertPopup('제목은 최대 25글자 입니다.');
+        alertPopup('Titles can be up to 25 characters.');
         return;
     }
     if(description.length < 1) {
-        alertPopup('설명을 최소 1글자 이상 입력해주세요.');
+        alertPopup('Add a short description.');
         return;
     }
     if(description.length > 50) {
-        alertPopup('설명은 최대 50글자 입니다.');
+        alertPopup('Descriptions can be up to 50 characters.');
         return;
     }
     if(content.length < 1) {
-        alertPopup('내용을 최소 1글자 이상 입력해주세요.');
+        alertPopup('Add some content.');
         return;
     }
     if(content.length > 2000) {
-        alertPopup('내용은 최대 2000글자 입니다.');
+        alertPopup('Content can be up to 2,000 characters.');
         return;
     }
 
@@ -167,7 +167,7 @@
         try{
             await sendPutRequest('/board/',formData);
             hideLoading();
-            messagePopup('개시물 업데이트 완료', ()=>{window.location.href = '/community';});
+            messagePopup('Your post has been updated.', ()=>{window.location.href = '/community';});
         }catch(error){
             hideLoading();
             errorPopup(error.response.data.message);

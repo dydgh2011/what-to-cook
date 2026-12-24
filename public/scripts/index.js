@@ -349,7 +349,7 @@ async function sendVerificationEmail() {
   try {
     showLoading();
     await sendGetRequest('auth/resend-verification-email');
-    messagePopup('재전송 완료');
+    messagePopup('Verification email sent.');
   } catch (error) {
     alertPopup(error.response.data.message);
   } finally {
@@ -376,7 +376,7 @@ async function setNavbar() {
           setImage(
             `/user/get-profile-picture?id=${payload.id}`,
             'user-profile-circle',
-            'profile-picture',
+            'Profile',
           );
           userExists(true);
           const token = await getPayloadAccessToken();
@@ -582,66 +582,7 @@ async function autoRefreshing() {
 function redirectUser(url) {
   window.location.href = url;
 }
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function defenseXSS() {
-  const text = document.querySelector('input[name=todo]');
-  const regex = /^[ㄱ-ㅎ|가-힣|a-z|A-Z|0-9| |]+$/;
-
-  if (!regex.test(text.value)) {
-    errorPopup('특수 문자는 입력할 수 없습니다.');
-    return false;
-  }
-  return true;
-}
-
-function getCookie(name) {
-  const value = `; ${document.cookie}`;
-  const parts = value.split(`; ${name}=`);
-  if (parts.length === 2) return parts.pop().split(';').shift();
-}
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-function changeLanguage() {
-  const currentLanguage = getCookie('language');
-  if (!currentLanguage) {
-    document.cookie = `language=korean`;
-  }
-  let elementsToHide = null;
-  let elementsToShow = null;
-  switch (currentLanguage) {
-    case 'korean':
-      elementsToHide = document.querySelectorAll('.english');
-      elementsToHide.forEach((element) => {
-        element.style.display = 'none';
-      });
-      elementsToShow = document.querySelectorAll('.korean');
-      elementsToShow.forEach((element) => {
-        element.style.display = 'inline';
-      });
-      break;
-    case 'english':
-      elementsToHide = document.querySelectorAll('.korean');
-      elementsToHide.forEach((element) => {
-        element.style.display = 'none';
-      });
-      elementsToShow = document.querySelectorAll('.english');
-      elementsToShow.forEach((element) => {
-        element.style.display = 'inline';
-      });
-      break;
-  }
-}
-
-function setDefaultLanguage() {
-  const currentLanguage = getCookie('language');
-  if (!currentLanguage) {
-    document.cookie = `language=korean`;
-  }
-}
-
 // whole setting
-setDefaultLanguage();
-changeLanguage();
 checkCookies();
 setNavbar();
 autoRefreshing();

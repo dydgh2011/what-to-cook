@@ -1,21 +1,21 @@
-<%- include('form-header') %>
+<%- include('form-header', { title: 'Verify your email' }) %>
 <div class="container" id="container">
   <div class="header-text text-center">
     <div class="decorator">--</div>
-    이메일 인증을 완료해 주세요
+    Verify your email
     <div class="decorator">--</div>
   </div>
 
   <div class="description-text text-center mb-3">
-    이메일 인증을 위해 이메일을 확인해 주세요. <br />
-    이메일 전송은 최대 3분이 걸릴 수 있습니다.
+    You need a verified email address to use your account. <br />
+    The message can take up to 3 minutes to arrive.
   </div>
   <div class="description-text text-center mt-5">
-    이메일 인증을 위해 아래의 버튼을 눌러 주세요.
+    Use the button below to get a verification email.
   </div>
   <div class="text-center">
     <button class="resend-button px-4 mb-4 mt-2" onclick="send()">
-      인증 이메일 전송
+      Send verification email
     </button>
   </div>
 </div>
@@ -50,7 +50,7 @@
     try {
       showLoading();
       await sendGetRequest('auth/resend-verification-email');
-      messagePopup('재전송 완료');
+      messagePopup('Verification email sent.');
     } catch (error) {
       alertPopup(error.response.data.message);
     } finally {
