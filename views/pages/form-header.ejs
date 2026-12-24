@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
     <!-- metadata -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>오늘 뭐 해 먹지?</title>
-    <meta name="description" content="Search what you can cook right now!" />
+    <title><%= locals.title ? `${locals.title} · What to Cook` : 'What to Cook' %></title>
+    <meta name="description" content="Find a dish and recipes for the ingredients you already have." />
     <meta
       name="keywords"
-      content="Recipe, Food, Health, AI, Blog, SNS, Community, Cook, What To Eat, 레시피, 음식, 검색, 조합, 블로그, 개시판"
+      content="Recipe, Food, Health, AI, Blog, SNS, Community, Cook, What to Cook, Ingredients"
     />
     <meta name="author" content="Yongho Nam" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="오늘 뭐 해먹지?" />
+    <meta property="og:title" content="What to Cook" />
     <meta
       property="og:description"
-      content="오늘 뭐 해 먹을지 고민인 당신을 위한 웹사이트!"
+      content="Start with the ingredients you have. Find a dish and recipes to make it."
     />
     <meta property="og:image" content="/img/OG-image.png" />
     <meta property="og:url" content="<%= baseURL %>" />
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:locale" content="en_US" />
     <!-- Twitter Preview-->
     <meta name="twitter:card" content="summary_large_image" />
 

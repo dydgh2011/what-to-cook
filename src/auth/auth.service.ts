@@ -4,6 +4,7 @@ import { compare } from 'bcrypt';
 import {
   HttpException,
   Injectable,
+  Logger,
   UnauthorizedException,
 } from '@nestjs/common';
 import { UserService } from 'src/routes/user/user.service';
@@ -18,6 +19,8 @@ import { hash } from 'bcrypt';
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private userService: UserService,
     private jwtService: JwtService,
@@ -40,7 +43,11 @@ export class AuthService {
 
     if (userInfo.verificationMethod === VerificationMethod.LOCAL) {
       const token = await this.generateMailVerificationToken(user);
-      this.mailService.sendVerificationMail(user, token);
+      // Not awaited, so a mail failure has to be handled here. Unhandled, it
+      // would stop the whole server.
+      this.mailService.sendVerificationMail(user, token).catch(() => {
+        this.logger.error('Verification email could not be sent');
+      });
     }
 
     return await this.logIn(user);

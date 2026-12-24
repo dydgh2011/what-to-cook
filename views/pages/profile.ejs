@@ -1,4 +1,4 @@
-<%- include('header') %>
+<%- include('header', { title: 'Your profile' }) %>
 <div class="main-text text-center mt-xxl-5 mt-xl-3 mb-0 lh-sm main-container">
     <div class="info-container mx-xl-auto mb-xl-5" id="info-container">
     <div class="row">
@@ -29,7 +29,7 @@
                 class="friends widget"
                 id="friends"
                 src="./img/friends-icon.svg"
-                alt="friends-icon"
+                alt="Friends"
                 />
             </div>
             </a>
@@ -42,7 +42,7 @@
                 class="notifications widget"
                 id="notifications"
                 src="./img/notification-icon.svg"
-                alt="notification-icon"
+                alt="Notifications"
                 />
             </div>
             </a>
@@ -55,7 +55,7 @@
                 class="settings widget"
                 id="settings"
                 src="./img/setting-icon.svg"
-                alt="notification-icon"
+                alt="Settings"
                 />
             </div>
             </a>
@@ -99,12 +99,12 @@
             setImage(
             `/user/get-profile-picture?id=${payload.id}`,
             'user-profile-picture',
-            'profile-picture',
+            'Profile photo',
             );
             setImage(
             `/user/get-cover-picture?id=${payload.id}`,
             'user-cover-picture',
-            'cover-picture',
+            'Cover photo',
             );
             const user = await sendPostRequest('/user',{
                 id: payload.id,
@@ -156,20 +156,20 @@
         
         li.innerHTML = `
             <div class="card post-card mb-3" onclick="redirectUser('/board/post/:id=${id}')">
-                <img src="${thumbnailUrl}" class="card-img-top" alt="...">
+                <img src="${thumbnailUrl}" class="card-img-top" alt="">
                 <div class="card-body">
                     <h5 class="card-title">${title}</h5>
                     <p class="card-text mb-2">${description} ...</p>
                     <div class="like-comment mb-2">
                       <div class="likes">
                         <a class="like-button">
-                          <img src="./img/heart-fill.png" />
+                          <img src="./img/heart-fill.png" alt="Likes" />
                         </a>
                         <div class="count">${displayLikes}</div>
                       </div>
                       <div class="comments">
                         <a>
-                          <img src="./img/comment.png" />
+                          <img src="./img/comment.png" alt="Comments" />
                         </a>
                         <div class="count">${displayComments}</div>
                       </div>
@@ -196,7 +196,7 @@
         if (posts.length === 0 && page === 1) {
             document.getElementById('user-posts-container').innerHTML = `
             <div style='color:#cac7c7'>
-                아직 개시물이 없어요...
+                No posts yet.
             </div>
             `;
         }

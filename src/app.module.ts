@@ -10,7 +10,7 @@ import { ClaimModule } from './routes/claim/claim.module';
 import { SearchModule } from './routes/search/search.module';
 import postgresConfig from './config/postgres.config';
 import jwtConfig from './config/jwt.config';
-import openAIConfig from './config/openAI.config';
+import searchConfig from './config/search.config';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { JWTAuthGuard } from './auth/jwt-auth.guard';
 import { RoleGuard } from './guards/role.guard';
@@ -34,7 +34,7 @@ import { NotificationModule } from './routes/notification/notification.module';
         process.env.NODE_ENV === 'production'
           ? '.production.env'
           : '.development.env',
-      load: [postgresConfig, jwtConfig, openAIConfig],
+      load: [postgresConfig, jwtConfig, searchConfig],
     }),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],

@@ -1,17 +1,17 @@
-<%- include('form-header') %>
+<%- include('form-header', { title: 'Verifying your email' }) %>
 <div class="container" id="container">
   <div class="header-text text-center">
     <div class="decorator">--</div>
-    이메일 인증 중입니다...
+    Verifying your email...
     <div class="decorator">--</div>
   </div>
   <div class="description-text text-center">
-    이메일 인증에는 최대 10초 정도 걸립니다. <br />
-    이메일 인증후 현재 탭은 자동으로 닫힙니다. <br />
-    이메일 인증이 완료 될때까지 탭을 닫지 말아주세요.
+    This can take up to 10 seconds. <br />
+    This tab closes by itself when verification is done. <br />
+    Please keep it open until then.
   </div>
-  <div id="widget" class="finished-widget text-center mx-auto">왼료!</div>
-  <div class="description-text text-center">현재 탭은 3초 뒤에 닫힙니다.</div>
+  <div id="widget" class="finished-widget text-center mx-auto">Done!</div>
+  <div class="description-text text-center">It closes 3 seconds after verification.</div>
   <%- include('../components/loading-on-screen.ejs') %>
 </div>
 <%- include('../components/alert-popup.ejs') %>

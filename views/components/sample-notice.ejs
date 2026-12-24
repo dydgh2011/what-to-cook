@@ -1,0 +1,11 @@
+<aside class="sample-notice" data-search-mode="sample">
+  <p class="mb-2">
+    <strong class="sample-badge">Demo</strong>
+    Results are hand-picked samples, not a live search. Try one of these.
+  </p>
+  <ul class="list-unstyled mb-0">
+    <% for (const example of locals.sampleSearches) { %>
+      <li><a href="/search?search=<%= encodeURIComponent(example) %>"><%= example %></a></li>
+    <% } %>
+  </ul>
+</aside>

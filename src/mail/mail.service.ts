@@ -30,7 +30,7 @@ export class MailService {
     return await this.mailerService.sendMail({
       to: user.email,
       from: this.configService.get<string>('MAIL_USER'),
-      subject: '오늘 뭐 해먹지? - 이메일 인증',
+      subject: 'What to Cook: verify your email',
       template: 'email-verification',
       context: {
         baseURL: this.configService.get<string>('BASE_URL'),
@@ -80,7 +80,7 @@ export class MailService {
     return await this.mailerService.sendMail({
       to: user.email,
       from: this.configService.get<string>('MAIL_USER'),
-      subject: '오늘 뭐 해먹지? - 비밀번호 재설정',
+      subject: 'What to Cook: reset your password',
       template: 'reset-password',
       context: {
         baseURL: this.configService.get<string>('BASE_URL'),

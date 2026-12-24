@@ -1,20 +1,45 @@
-<%- include('header') %>
-<div class="main-text my-md-4 my-3 lh-sm main-container">
-  <% if (error) { %>
-    <div class="error-message text-center">--ERROR--</div>
-    <div class="error-message-des text-center">잘못된 입력값이거나 AI 가 지금 아픈 거 같아요...</div>
+<%
+  const messages = {
+    empty: ['No ingredients yet', 'Add at least one ingredient.'],
+    'too-long': ['That list is too long', 'Keep your list to 50 characters or fewer.'],
+    'no-dish': locals.sampleSearches
+      ? ['No sample for those ingredients', 'The demo only covers a few combinations.']
+      : ['No dish found', 'Check that everything on your list is food, or try a different mix.'],
+    unavailable: ['Search is unavailable', 'We could not get a dish suggestion. Please try again later.'],
+    'no-recipes': [null, 'We could not find any recipes for this dish.'],
+    'recipes-unavailable': [null, 'Recipe links are unavailable right now. Please try again later.'],
+  };
+  const [heading, message] = messages[status] || [];
+%>
+<%- include('header', { title: locals.dish || heading }) %>
+<div class="main-text my-md-4 my-3 lh-sm main-container" data-search-status="<%= status %>">
+  <% if (locals.dish) { %>
+    <h1 class="result-text text-center mx-4">
+      How about
+      <span class="result-text-main underline"><%= dish %></span>?
+    </h1>
   <% } else { %>
-    <div class="result-text text-center mx-4">
-      오늘은
-      <span class="result-text-main underline"><%- result %></span>
-      이(가) 좋겠다!
-    </div>
-    <div class="result-links-container mx-auto mb-5 mt-3 p-md-5 p-3">
-      <% for( let index = 0; index < datas.length; index++ ) { %>
-        <%- include('../components/recipe-container.ejs', {data: datas[index]}) %>
+    <h1 class="error-message text-center mx-4"><%= heading %></h1>
+  <% } %>
+  <% if (message) { %>
+    <p class="error-message-des text-center mx-4"><%= message %></p>
+  <% } %>
+  <% if (locals.dish && locals.sampleSearches) { %>
+    <p class="sample-notice text-center mx-4" data-search-mode="sample">
+      <strong class="sample-badge">Sample result</strong>
+      This dish and its links were picked by hand, not by a live search.
+    </p>
+  <% } %>
+  <% if (locals.recipes) { %>
+    <div class="result-links-container mx-auto mb-4 mt-3 p-md-5 p-3">
+      <% for (const recipe of recipes) { %>
+        <%- include('../components/recipe-container.ejs', { data: recipe }) %>
       <% } %>
     </div>
+  <% } else if (locals.sampleSearches) { %>
+    <div class="mx-4"><%- include('../components/sample-notice.ejs') %></div>
   <% } %>
+  <p class="text-center mb-5"><a class="search-again" href="/">Search again</a></p>
 </div>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <%- include('footer') %>

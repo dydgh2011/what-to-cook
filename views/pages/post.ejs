@@ -1,4 +1,4 @@
-<%- include('header') %>
+<%- include('header', { title: 'Post' }) %>
 <div class="main-text text-center mt-xxl-5 mt-xl-3 mb-0 lh-sm main-container">
   <div class="post-container mx-xl-auto mb-xl-5 pb-0">
     <div class="post-container-row">
@@ -37,7 +37,7 @@
           class="comment-input"
           name="comment"
           id="comment-input"
-          placeholder="댓글을 입력해 주세요."
+          placeholder="Write a comment"
           oninput="adjustingTextareaHeight()"
           maxlength="100"
           minlength="1"
@@ -48,7 +48,7 @@
           id="submit-button"
           onclick="submitButtonEvent()"
         >
-          submit
+          Send
         </button>
       </div>
       <ul class="comments-container" id="comment-list"></ul>
@@ -59,14 +59,14 @@
     onclick="redirectUser(`/board/post-update-form/:id=${window.location.href.split('=')[1]}`)"
     style="display: none"
   >
-    <img src="./img/post-edit-icon.svg" alt="" />
+    <img src="./img/post-edit-icon.svg" alt="Edit post" />
   </div>
   <div
     class="delete-post-button-container"
     onclick="deletePostPopup()"
     style="display: none"
   >
-    <img src="./img/delete-icon.svg" alt="" />
+    <img src="./img/delete-icon.svg" alt="Delete post" />
   </div>
 </div>
 <%- include('footer') %>
@@ -101,7 +101,7 @@
       await setImage(
         `/user/get-profile-picture?id=${user.id}`,
         'post-user-profile-picture',
-        'profile-picture',
+        'Profile photo',
       );
       username = user.username;
     } catch (error) {
@@ -311,13 +311,13 @@
     const txtarea = document.getElementById('comment-input');
 
     if (txtarea.value.length < 1) {
-      alertPopup('최소 1글자 이상 입력해주세요.');
+      alertPopup('Write a comment first.');
       return;
-    } else if (txtarea.value.length > 50) {
-      alertPopup('최대 100글자까지 입력 가능합니다.');
+    } else if (txtarea.value.length > 100) {
+      alertPopup('Comments can be up to 100 characters.');
       return;
     } else if (button.disabled) {
-      alertPopup('처리중 입니다. 잠시만 기다려주세요.');
+      alertPopup('Your comment is being sent. Please wait a moment.');
       return;
     } else {
       addComment(txtarea.value);
@@ -385,7 +385,7 @@
       showLoading();
       await sendDeleteRequest('/board', { id: postId });
       hideLoading();
-      messagePopup('개시물이 삭제 되었습니다', () => {
+      messagePopup('Your post has been deleted.', () => {
         window.location.href = '/community';
       });
     } catch (error) {
@@ -397,9 +397,9 @@
   // show delete message
   function deletePostPopup() {
     questionPopup(
-      '정말 해당 개시물을 삭제 하시겠습니까?',
-      '네',
-      '아니요',
+      'Delete this post?',
+      'Yes',
+      'No',
       deletePost,
       () => {
         return;
