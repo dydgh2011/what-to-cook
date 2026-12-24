@@ -95,6 +95,7 @@ export class UserController {
   @Post('')
   async getUser(
     @Body() data: ClientGetUserReqDTO,
+    @Req() req,
   ): Promise<ClientGetUserResDTO> {
     const user = await this.userService.getUserById(data);
     return {
@@ -111,6 +112,10 @@ export class UserController {
       sentFriendRequests: user.sentFriendRequests,
       receivedFriendRequests: user.receivedFriendRequests,
       notifications: user.notifications,
+      ...(req.user.id === user.id && {
+        verificationMethod: user.verificationMethod,
+        verificationValue: user.verificationValue,
+      }),
     };
   }
 

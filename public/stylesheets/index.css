@@ -550,7 +550,6 @@ label {
 }
 .main-text .sample-notice li {
   display: inline-block;
-  order: 0; /* the mobile menu rules reorder every list */
   margin: 0 0.5rem 0.5rem 0;
 }
 .main-text .sample-notice li a {
@@ -6066,16 +6065,16 @@ label {
     display: flex;
     flex-direction: column;
   }
-  ul li:first-child {
+  .navbar-nav li:first-child {
     order: 2;
   }
-  ul li:nth-child(2) {
+  .navbar-nav li:nth-child(2) {
     order: 3;
   }
-  ul li:nth-child(3) {
+  .navbar-nav li:nth-child(3) {
     order: 4;
   }
-  ul li:nth-child(4) {
+  .navbar-nav li:nth-child(4) {
     order: 1;
   }
   #a {

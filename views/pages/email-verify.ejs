@@ -44,14 +44,14 @@
         token: parts[parts.length - 1],
       };
       await sendPostRequest('auth/email-verification', token);
-    } catch (error) {
-      alertPopup(error.response.data.message);
-    } finally {
       hideLoadingOnScreen();
       showResult();
       setTimeout(function () {
         window.close();
       }, 3000);
+    } catch (error) {
+      hideLoadingOnScreen();
+      alertPopup(error.response.data.message);
     }
   }
   hideResult();

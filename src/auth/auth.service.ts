@@ -17,6 +17,8 @@ import { TokenPayload } from './dto/req.dto';
 import * as crypto from 'crypto';
 import { hash } from 'bcrypt';
 
+const PASSWORD_RESET_TOKEN_LIFETIME = 30 * 60 * 1000;
+
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
@@ -129,23 +131,28 @@ export class AuthService {
     const user = await this.userService.getUser({
       verificationMethod: VerificationMethod.LOCAL,
       verificationValue: userId,
-      userFields: ['email', 'passwordResetToken'],
+      userFields: ['passwordResetToken', 'passwordResetTokenExpiresAt'],
     });
-    if (user) {
-      if (user.passwordResetToken === token) {
-        const encryptedPassword = await hash(
-          newPassword,
-          parseInt(process.env.SALT_ROUNDS, 10),
-        );
-        return await this.userService.updateUser({
-          verificationMethod: VerificationMethod.LOCAL,
-          verificationValue: userId,
-          column: 'password',
-          value: encryptedPassword,
-        });
-      }
+    // Tokens issued before expiry was recorded have no date and are rejected.
+    if (
+      user?.passwordResetToken === token &&
+      user.passwordResetTokenExpiresAt?.getTime() > Date.now()
+    ) {
+      const encryptedPassword = await hash(
+        newPassword,
+        parseInt(process.env.SALT_ROUNDS, 10),
+      );
+      const tokenUsed = await this.userService.usePasswordResetToken(
+        user.id,
+        token,
+        encryptedPassword,
+      );
+      if (tokenUsed) return;
     }
-    throw new HttpException('no user found or token does not match', 400);
+    throw new HttpException(
+      'This reset link is invalid or has expired. Please request a new one.',
+      400,
+    );
   }
 
   async generateAccessToken(user: UserEntity): Promise<string> {
@@ -218,11 +225,11 @@ export class AuthService {
       token += alphabet.charAt(randomIndex);
     }
 
-    await this.userService.updateUserById({
-      id: user.id,
-      column: 'passwordResetToken',
-      value: token,
-    });
+    await this.userService.savePasswordResetToken(
+      user.id,
+      token,
+      new Date(Date.now() + PASSWORD_RESET_TOKEN_LIFETIME),
+    );
     return token;
   }
 

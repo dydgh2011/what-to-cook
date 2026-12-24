@@ -127,13 +127,12 @@
     }
     showLoading();
     try{
-      const result = await sendPostRequest('auth/send-reset-password-email',data);
+      await sendPostRequest('auth/send-reset-password-email',data);
+      hideLoading();
+      messagePopup('Password reset email sent.')
     }catch(error){
       hideLoading();
       errorPopup(error.response.data.message);
-    }finally{
-      hideLoading();
-      messagePopup('Password reset email sent.')
     }
   }
 </script>

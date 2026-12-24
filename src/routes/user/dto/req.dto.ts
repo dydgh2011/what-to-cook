@@ -27,6 +27,7 @@ export type UserField =
   | 'emailConfirmed'
   | 'emailVerificationToken'
   | 'passwordResetToken'
+  | 'passwordResetTokenExpiresAt'
   | 'role'
   | 'createdAt'
   | 'tastes'
@@ -44,6 +45,7 @@ const userFields: UserField[] = [
   'emailConfirmed',
   'emailVerificationToken',
   'passwordResetToken',
+  'passwordResetTokenExpiresAt',
   'role',
   'createdAt',
   'tastes',
