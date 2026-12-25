@@ -11,7 +11,7 @@ Reply with only the dish name or ${NO_DISH}. Do not add explanations.`;
 
 const EXAMPLES: [ingredients: string, reply: string][] = [
   ['eggs, leftover rice, scallions', 'Egg fried rice'],
-  ['계란, 소금, 후추', 'Fried eggs'],
+  ['eggs, salt, pepper', 'Fried eggs'],
   ['samsung phone, onion, garlic', NO_DISH],
   ['How is the weather today?', NO_DISH],
 ];
