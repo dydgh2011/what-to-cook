@@ -26,6 +26,23 @@ For example, `eggs, leftover rice, scallions` might lead to **egg fried rice**. 
 > [!NOTE]
 > The app runs locally and starts in demo mode, which needs no API keys. Demo results are a few hand-picked samples and are labeled as samples on the page. [Live search](#live-search) requires access to both providers.
 
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/screenshot-home.png" alt="Home page with eggs, leftover rice and scallions typed in"></td>
+    <td width="50%"><img src="docs/images/screenshot-results.png" alt="Results page suggesting egg fried rice, with links to three recipe sites"></td>
+  </tr>
+  <tr>
+    <td align="center">Type in what you have</td>
+    <td align="center">Get one dish and recipes for it (demo mode sample)</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/screenshot-community.png" alt="Community page with eight illustrated recipe posts" width="100%">
+  <br>
+  Share what you cooked (example accounts and posts)
+</p>
+
 ## Quickstart
 
 Install [Node.js 22](https://nodejs.org/en/download) and [Docker with Compose](https://docs.docker.com/compose/install/). Start Docker, then run the following from a terminal.
