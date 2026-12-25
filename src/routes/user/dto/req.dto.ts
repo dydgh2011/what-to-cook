@@ -259,7 +259,7 @@ export class UpdateUserDto {
   @IsString()
   @MaxLength(50)
   @MinLength(1)
-  @Matches(/^[가-힣a-zA-Z0-9]*$/, {
+  @Matches(/^[\uAC00-\uD7A3a-zA-Z0-9]*$/, {
     message: 'Username can only contain letters and numbers',
   })
   username: string;
@@ -274,7 +274,7 @@ export class UpdateUserDto {
   @IsOptional()
   @IsString()
   @MaxLength(200)
-  @Matches(/^[가-힣a-zA-Z0-9, ]*$/, {
+  @Matches(/^[\uAC00-\uD7A3a-zA-Z0-9, ]*$/, {
     message: 'Tastes can only contain letters, numbers, commas, and spaces',
   })
   tastes?: string;

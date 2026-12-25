@@ -44,10 +44,10 @@ describe('OpenAIDishSuggester', () => {
 
   it('asks for English names and sends ingredients as the last message', async () => {
     reply('Fried eggs');
-    await suggester.suggest('계란');
+    await suggester.suggest('œufs');
     const { messages } = create.mock.lastCall[0];
     expect(messages[0].content).toContain('Always name the dish in English');
-    expect(messages.at(-1)).toEqual({ role: 'user', content: '계란' });
+    expect(messages.at(-1)).toEqual({ role: 'user', content: 'œufs' });
   });
 });
 

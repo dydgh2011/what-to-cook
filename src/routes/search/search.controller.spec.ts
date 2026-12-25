@@ -37,8 +37,8 @@ describe('SearchController', () => {
   });
 
   it('treats line breaks as spaces and keeps other languages', async () => {
-    await controllerFor('live').search('계란,\r\n밥', res);
-    expect(search).toHaveBeenCalledWith('계란, 밥');
+    await controllerFor('live').search('œufs,\r\nriz', res);
+    expect(search).toHaveBeenCalledWith('œufs, riz');
   });
 
   it('answers 503 when suggestions are unavailable', async () => {
