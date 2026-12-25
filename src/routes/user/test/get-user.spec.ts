@@ -3,32 +3,47 @@ import { UserController } from '../user.controller';
 import { UserService } from '../user.service';
 
 describe('POST /user', () => {
-  const cook = {
+  const publicFields = {
     id: '95e48f4b-e6cd-4b1d-adf6-0ba86a2a0167',
     username: 'cook',
+    tastes: 'Sweet, Spicy',
+    profilePicture: 'cook.png',
+    coverPicture: 'kitchen.png',
+  };
+  const privateFields = {
+    email: 'cook@example.com',
     verificationMethod: VerificationMethod.LOCAL,
     verificationValue: 'cook-login-id',
+    posts: [{ id: 'post' }],
+    comments: [{ id: 'comment' }],
+    likedPosts: [{ id: 'liked-post' }],
+    friends: [{ id: 'friend' }],
+    sentFriendRequests: [{ id: 'sent-request' }],
+    receivedFriendRequests: [{ id: 'received-request' }],
+    notifications: [{ id: 'notification' }],
   };
   const controller = new UserController({
-    getUserById: async () => cook,
+    getUserById: async () => ({ ...publicFields, ...privateFields }),
   } as unknown as UserService);
   const requestBy = (id: string) =>
-    controller.getUser(
-      {
-        id: cook.id,
-        userFields: ['username', 'verificationMethod', 'verificationValue'],
-      },
-      { user: { id } },
-    );
+    controller.getUser({ id: publicFields.id }, { user: { id } });
+  const otherUser = 'e2d02496-58b6-499d-8ad1-479017b5b4f7';
 
-  it('returns the sign-in method and ID to the account owner', async () => {
-    expect(await requestBy(cook.id)).toMatchObject(cook);
+  it('returns every field and relation to the account owner', async () => {
+    expect(await requestBy(publicFields.id)).toStrictEqual({
+      ...publicFields,
+      ...privateFields,
+    });
   });
 
-  it('hides them from other users', async () => {
-    const user = await requestBy('e2d02496-58b6-499d-8ad1-479017b5b4f7');
-    expect(user.username).toBe('cook');
-    expect(user).not.toHaveProperty('verificationMethod');
-    expect(user).not.toHaveProperty('verificationValue');
+  it('returns only the public profile to other users', async () => {
+    expect(await requestBy(otherUser)).toStrictEqual(publicFields);
   });
+
+  it.each(Object.keys(privateFields))(
+    'hides %s from other users',
+    async (field) => {
+      expect(await requestBy(otherUser)).not.toHaveProperty(field);
+    },
+  );
 });
