@@ -70,4 +70,10 @@ The TypeScript app serves pages and API routes from one NestJS server. In live m
 | Recipe links | EJS renders the title, source domain and available thumbnail for each recipe. | [Recipe card](views/components/recipe-container.ejs) |
 | Community | TypeORM stores posts, comments and likes in PostgreSQL. Docker keeps uploads in a separate volume. | [Community routes](src/routes/board) · [Entities](src/entities) |
 
+## Project history
+
+I wrote the original app by hand between March and May 2024. In December 2026 I used AI tools to translate it into English and update its structure.
+
+The original version deployed to AWS automatically through GitHub Actions. That workflow was removed from this public repository for security.
+
 [Configuration](docs/development.md#configuration) · [Tests](docs/development.md#testing) · [MIT license](LICENSE) © Yongho Nam

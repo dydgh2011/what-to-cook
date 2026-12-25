@@ -70,4 +70,10 @@ TypeScript로 작성한 NestJS 서버 하나에서 웹 페이지와 API를 제�
 | 레시피 링크 | EJS로 각 레시피의 제목과 출처를 표시하고, 썸네일이 있으면 함께 보여줍니다. | [레시피 카드](views/components/recipe-container.ejs) |
 | 커뮤니티 | TypeORM으로 게시물, 댓글, 좋아요를 PostgreSQL에 저장합니다. 업로드 파일은 별도 Docker 볼륨에 보관합니다. | [게시판](src/routes/board) · [엔티티](src/entities) |
 
+## 프로젝트 이력
+
+원래 앱은 2024년 3월부터 5월까지 직접 작성했습니다. 2026년 12월에 AI 도구를 사용해 영어로 번역하고 구조를 업데이트했습니다.
+
+원래 버전은 GitHub Actions를 통해 AWS에 자동으로 배포되었습니다. 해당 배포 설정은 보안을 위해 이 공개 저장소에서 제거했습니다.
+
 [환경 설정](docs/development.md#configuration) · [테스트](docs/development.md#testing) · [MIT 라이선스](LICENSE) © Yongho Nam
