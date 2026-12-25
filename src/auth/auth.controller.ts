@@ -438,7 +438,11 @@ export class AuthController {
     description: "Resets the user's password using the provided token.",
   })
   @ApiResponse({ status: 200, description: 'Password reset successfully' })
-  @ApiResponse({ status: 400, description: 'Invalid token or password' })
+  @ApiResponse({
+    status: 400,
+    description: 'Invalid, used or expired token, or invalid password',
+  })
+  @Public()
   @Post('reset-password')
   async resetPassword(@Body() data: ResetPasswordReqDto) {
     return await this.authService.resetPassword(

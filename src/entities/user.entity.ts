@@ -139,6 +139,14 @@ export class UserEntity {
   })
   passwordResetToken: string;
 
+  @ApiHideProperty()
+  @Column({
+    type: 'timestamptz',
+    nullable: true,
+    select: false,
+  })
+  passwordResetTokenExpiresAt: Date;
+
   @ApiProperty({
     description: 'The role of the user',
     enum: UserRole,

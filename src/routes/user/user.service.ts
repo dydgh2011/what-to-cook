@@ -163,7 +163,6 @@ export class UserService {
         'refreshTokenVersion',
         'emailConfirmed',
         'emailVerificationToken',
-        'passwordResetToken',
         'role',
         'createdAt',
         'tastes',
@@ -182,7 +181,6 @@ export class UserService {
       case 'profilePicture':
       case 'coverPicture':
       case 'emailVerificationToken':
-      case 'passwordResetToken':
         user[column] = String(value);
         break;
       case 'accessTokenVersion':
@@ -196,6 +194,35 @@ export class UserService {
     }
     await this.userRepository.save(user);
     return;
+  }
+
+  async savePasswordResetToken(
+    id: string,
+    token: string,
+    expiresAt: Date,
+  ): Promise<void> {
+    await this.userRepository.update(
+      { id },
+      { passwordResetToken: token, passwordResetTokenExpiresAt: expiresAt },
+    );
+  }
+
+  // One statement checks the token, clears it and sets the password, so a token
+  // works once even when two requests arrive together.
+  async usePasswordResetToken(
+    id: string,
+    token: string,
+    encryptedPassword: string,
+  ): Promise<boolean> {
+    const { affected } = await this.userRepository.update(
+      { id, passwordResetToken: token },
+      {
+        password: encryptedPassword,
+        passwordResetToken: null,
+        passwordResetTokenExpiresAt: null,
+      },
+    );
+    return affected === 1;
   }
 
   async updateUserRelationById(
