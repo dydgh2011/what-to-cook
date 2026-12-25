@@ -115,10 +115,10 @@ node --test test/pages.smoke.cjs
 
 The checks verify that the public pages render in English, that invalid searches are rejected, that account pages report success only when the request succeeded, and that a demo search returns labeled samples. The demo search is skipped when the server uses live search. If you changed ports, set `PORT` in the test shell as well.
 
-The search, account-privacy and password-reset unit tests use mocked dependencies. After `yarn install`, run
+The search, account-privacy, password-reset and file-access unit tests use mocked dependencies. After `yarn install`, run
 
 ```sh
-yarn test src/routes/search src/routes/user/test/get-user src/auth/password-reset
+yarn test src/routes/search src/routes/common src/routes/user/test/get-user src/auth/password-reset
 ```
 
 [GitHub Actions](.github/workflows/ci.yml) builds the image, starts both services, and checks the pages, database schema, and container isolation. It runs without external API keys and does not deploy the app. It does not run Jest. The other Jest suites are older and currently fail.

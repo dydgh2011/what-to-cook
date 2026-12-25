@@ -28,14 +28,14 @@ import {
 } from '@nestjs/swagger';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
-import { extname, join } from 'path';
-import { createReadStream } from 'fs';
+import { extname } from 'path';
 import { BypassEmailVerification } from 'src/decorators/bypass-email-verification.decorator';
 import { Public } from 'src/decorators/public.decorator';
 import { IsPage } from 'src/decorators/page.decorator';
 import { ClientGetUserReqDTO, UpdateUserDto } from './dto/req.dto';
 import { ExampleObject } from '@nestjs/swagger/dist/interfaces/open-api-spec.interface';
 import { ClientGetUserResDTO } from './dto/res.dto';
+import { sendUserFile } from '../common/user-files';
 
 @Controller('user')
 @ApiTags('User')
@@ -83,7 +83,7 @@ export class UserController {
   @ApiOperation({
     summary: 'Get user info',
     description:
-      'it returns user info according to described column and relation, user can use this api without email verification but should be log in',
+      'it returns user info according to described column and relation, user can use this api without email verification but should be log in. For other users it returns only id, username, tastes, profilePicture and coverPicture',
   })
   @ApiBearerAuth()
   @ApiResponse({
@@ -98,13 +98,20 @@ export class UserController {
     @Req() req,
   ): Promise<ClientGetUserResDTO> {
     const user = await this.userService.getUserById(data);
-    return {
+    // The only fields that other users can see.
+    const publicFields = {
       id: user.id,
       username: user.username,
-      email: user.email,
       tastes: user.tastes,
       profilePicture: user.profilePicture,
       coverPicture: user.coverPicture,
+    };
+    if (req.user.id !== user.id) return publicFields;
+    return {
+      ...publicFields,
+      email: user.email,
+      verificationMethod: user.verificationMethod,
+      verificationValue: user.verificationValue,
       posts: user.posts,
       comments: user.comments,
       likedPosts: user.likedPosts,
@@ -112,10 +119,6 @@ export class UserController {
       sentFriendRequests: user.sentFriendRequests,
       receivedFriendRequests: user.receivedFriendRequests,
       notifications: user.notifications,
-      ...(req.user.id === user.id && {
-        verificationMethod: user.verificationMethod,
-        verificationValue: user.verificationValue,
-      }),
     };
   }
 
@@ -153,24 +156,7 @@ export class UserController {
   @BypassEmailVerification()
   @Get('get-profile-picture')
   async getProfilePicture(@Query('id') id: string, @Res() res) {
-    const filename = await this.userService.getProfilePicture(id);
-    if (filename === '') {
-      res.status(404).send('No profile picture found!');
-    } else {
-      const filePath = join(__dirname, '../../../', 'user_files', filename);
-      const fileExtension = extname(filename).toLowerCase();
-
-      let contentType = 'image/jpeg';
-      if (fileExtension === '.png') {
-        contentType = 'image/png';
-      } else if (fileExtension === '.jpg') {
-        contentType = 'image/jpeg';
-      }
-
-      res.setHeader('Content-Type', contentType);
-      const file = createReadStream(filePath);
-      file.pipe(res);
-    }
+    sendUserFile(res, await this.userService.getProfilePicture(id));
   }
 
   @ApiOperation({
@@ -207,25 +193,7 @@ export class UserController {
   @BypassEmailVerification()
   @Get('get-cover-picture')
   async getCoverPicture(@Query('id') id: string, @Res() res) {
-    const filename = await this.userService.getCoverPicture(id);
-    if (filename === '') {
-      res.status(404).send('No cover picture found!');
-      return;
-    } else {
-      const filePath = join(__dirname, '../../../', 'user_files', filename);
-      const fileExtension = extname(filename).toLowerCase();
-
-      let contentType = 'image/jpeg'; // default to jpeg
-      if (fileExtension === '.png') {
-        contentType = 'image/png';
-      } else if (fileExtension === '.jpg') {
-        contentType = 'image/jpeg';
-      }
-
-      res.setHeader('Content-Type', contentType);
-      const file = createReadStream(filePath);
-      file.pipe(res);
-    }
+    sendUserFile(res, await this.userService.getCoverPicture(id));
   }
 
   @ApiOperation({

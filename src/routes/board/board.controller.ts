@@ -26,13 +26,13 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { Public } from 'src/decorators/public.decorator';
-import { extname, join } from 'path';
-import { createReadStream } from 'fs';
+import { extname } from 'path';
 import { IsPage } from 'src/decorators/page.decorator';
 import { CreatePostDto, deletePostDto, UpdatePostDto } from './dto/req.dto';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
 import { PostEntity } from 'src/entities/post.entity';
+import { sendUserFile } from '../common/user-files';
 @Controller('board')
 @ApiTags('Board')
 export class BoardController {
@@ -158,9 +158,7 @@ export class BoardController {
   })
   @Get('/thumbnail')
   async getThumbnail(@Query('filename') filename: string, @Res() res) {
-    const filePath = join(__dirname, '../../../', 'user_files', filename);
-    const file = createReadStream(filePath);
-    file.pipe(res);
+    sendUserFile(res, filename);
   }
 
   @ApiBearerAuth()

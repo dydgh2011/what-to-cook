@@ -1,8 +1,7 @@
 import { Body, Controller, Delete, Get, Query, Req, Res } from '@nestjs/common';
 import { NotificationService } from './notification.service';
 import { DeleteNotificationReqDto } from './dto/req.dto';
-import { join } from 'path';
-import { createReadStream } from 'fs';
+import { sendUserFile } from '../common/user-files';
 import {
   ApiOperation,
   ApiResponse,
@@ -62,8 +61,6 @@ export class NotificationController {
   @ApiBearerAuth()
   @Get('/get-notification-image')
   async getThumbnail(@Query('filename') filename: string, @Res() res) {
-    const filePath = join(__dirname, '../../../', 'user_files', filename);
-    const file = createReadStream(filePath);
-    file.pipe(res);
+    sendUserFile(res, filename);
   }
 }
